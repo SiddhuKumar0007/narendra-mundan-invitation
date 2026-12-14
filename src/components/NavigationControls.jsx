@@ -117,6 +117,7 @@ export function NavigationControls({
         {/* Music Mute/Unmute Toggle */}
         <button
           type="button"
+          data-audio-toggle="true"
           onClick={onToggleAudio}
           aria-label={isAudioPlaying ? 'संगीत बंद करें' : 'संगीत चालू करें'}
           title={isAudioPlaying ? 'संगीत बंद करें' : 'संगीत चालू करें'}

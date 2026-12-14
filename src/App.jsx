@@ -23,6 +23,44 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // Auto-start music as soon as the link opens; if browser blocks autoplay,
+  // start immediately on the first user interaction anywhere on the page.
+  useEffect(() => {
+    let cancelled = false;
+    const interactionEvents = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    const removeUnlockListeners = () => {
+      interactionEvents.forEach((evt) => {
+        window.removeEventListener(evt, tryAutoStart, true);
+      });
+    };
+
+    const tryAutoStart = async (event) => {
+      if (event?.target?.closest?.('[data-audio-toggle]')) {
+        return;
+      }
+      if (cancelled || userExplicitlyMuted) {
+        removeUnlockListeners();
+        return;
+      }
+      const started = await traditionalAudio.start();
+      if (!cancelled && started) {
+        setIsAudioPlaying(true);
+        removeUnlockListeners();
+      }
+    };
+
+    tryAutoStart();
+    interactionEvents.forEach((evt) => {
+      window.addEventListener(evt, tryAutoStart, { capture: true, passive: true });
+    });
+
+    return () => {
+      cancelled = true;
+      removeUnlockListeners();
+    };
+  }, [userExplicitlyMuted]);
+
   const navigateTo = useCallback(
     (targetPage) => {
       const clamped = Math.max(1, Math.min(4, targetPage));

@@ -16,6 +16,8 @@ class TraditionalAudioPlayer {
     this.isMuted = false;
     this.stepTimer = null;
     this.stepIndex = 0;
+    this.startPromise = null;
+    this.hasCustomCached = null;
 
     // Traditional folk Kaherva pattern for "लट गेंदवा बबुआ के घुरमल-घुरमल केश"
     // Frequencies in Hz (Sa = D4 = 293.66, Re = 329.63, Ga = 369.99, Ma = 392.00, Pa = 440.00, Dha = 493.88, Sa' = 587.33)
@@ -232,41 +234,56 @@ class TraditionalAudioPlayer {
   }
 
   async start() {
-    try {
-      if (this.isPlaying) {
-        if (this.isMuted) return this.unmute();
-        return true;
-      }
+    if (this.startPromise) {
+      return this.startPromise;
+    }
 
-      // Use custom MP3 if placed at public/audio/maithili-mundan.mp3
-      const hasCustom = await this.checkCustomAudioExists();
-      if (hasCustom) {
-        this.usingCustomFile = true;
-        this.customAudio = new Audio('/audio/maithili-mundan.mp3');
-        this.customAudio.loop = true;
-        this.customAudio.volume = 0.55;
-        await this.customAudio.play();
+    this.startPromise = (async () => {
+      try {
+        if (this.isPlaying) {
+          if (this.isMuted) return this.unmute();
+          return true;
+        }
+
+        // Use custom MP3 if placed at public/audio/maithili-mundan.mp3
+        if (this.hasCustomCached === null) {
+          this.hasCustomCached = await this.checkCustomAudioExists();
+        }
+        if (this.hasCustomCached) {
+          this.usingCustomFile = true;
+          if (!this.customAudio) {
+            this.customAudio = new Audio('/audio/maithili-mundan.mp3');
+            this.customAudio.loop = true;
+            this.customAudio.volume = 0.55;
+            this.customAudio.preload = 'auto';
+          }
+          await this.customAudio.play();
+          this.isPlaying = true;
+          this.isMuted = false;
+          return true;
+        }
+
+        this.initContext();
+        if (!this.ctx) return false;
+
+        if (this.ctx.state === 'suspended') {
+          await this.ctx.resume();
+        }
+
         this.isPlaying = true;
         this.isMuted = false;
+        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
+        this.masterGain.gain.setTargetAtTime(0.9, this.ctx.currentTime, 0.25);
+        this.scheduleFolkLoop();
         return true;
+      } catch {
+        return false;
+      } finally {
+        this.startPromise = null;
       }
+    })();
 
-      this.initContext();
-      if (!this.ctx) return false;
-
-      if (this.ctx.state === 'suspended') {
-        await this.ctx.resume();
-      }
-
-      this.isPlaying = true;
-      this.isMuted = false;
-      this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
-      this.masterGain.gain.setTargetAtTime(0.9, this.ctx.currentTime, 0.25);
-      this.scheduleFolkLoop();
-      return true;
-    } catch {
-      return false;
-    }
+    return this.startPromise;
   }
 
   mute() {
