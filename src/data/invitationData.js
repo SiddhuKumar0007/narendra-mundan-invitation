@@ -57,8 +57,8 @@ export const INVITATION_DATA = {
     {
       id: 'venue',
       label: 'कार्यक्रम स्थल',
-      value: 'गंधवारी',
-      subValue: 'सपरिवार सादर आमंत्रित',
+      value: 'ग्राम - गंधवारी',
+      subValue: 'पो. - गंधवारी, थाना - सकरी, जिला - मधुबनी (847234)',
     },
   ],
   balManuhar: {
