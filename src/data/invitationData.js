@@ -66,6 +66,7 @@ export const INVITATION_DATA = {
     quote:
       '"मेरे प्यारे भैया नरेंद्र के मुंडन संस्कार में सपरिवार ज़रूर-ज़रूर पधारिएगा!"',
     from: '— स्नेहाकांक्षी: वामिका झा (बहन)',
+    photoUrl: '/images/vamika.jpg',
   },
   footer: {
     label: 'दर्शनाभिलाषी एवं विनीत',
