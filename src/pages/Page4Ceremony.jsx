@@ -157,32 +157,6 @@ export function Page4Ceremony({ direction, onReplay, bottomNav }) {
               flexWrap: 'wrap',
             }}
           >
-            <div
-              style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '9999px',
-                padding: '2.5px',
-                background: 'linear-gradient(135deg, #c9922e, #ffe49c)',
-                boxShadow: '0 4px 12px rgba(124, 12, 32, 0.2)',
-                flexShrink: 0,
-              }}
-            >
-              <img
-                src={INVITATION_DATA.child.photoUrl}
-                alt={INVITATION_DATA.child.name}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  borderRadius: '9999px',
-                  objectFit: 'cover',
-                  objectPosition: '50% 18%',
-                  border: '1.5px solid #fffdf7',
-                  display: 'block',
-                }}
-              />
-            </div>
-
             <div style={{ flex: '1 1 220px' }}>
               <div
                 style={{
