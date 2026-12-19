@@ -311,6 +311,24 @@ export function Page2Vandana({ direction, bottomNav, embedded = false }) {
             {INVITATION_DATA.invitationProse.outroLine2}
           </p>
         </motion.div>
+
+        {/* Scroll Hint */}
+        <motion.div
+          custom={4}
+          variants={staggerItem}
+          initial="hidden"
+          animate="visible"
+          style={{
+            marginTop: '6px',
+            fontSize: '0.92rem',
+            fontWeight: 700,
+            color: '#8c1125',
+            opacity: 0.85,
+            letterSpacing: '0.03em',
+          }}
+        >
+          ↓ नीचे स्क्रॉल करें ↓
+        </motion.div>
       </div>
     </PageShell>
   );
