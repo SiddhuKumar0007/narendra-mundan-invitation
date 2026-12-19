@@ -183,6 +183,23 @@ export function Page3Family({ direction, bottomNav, embedded = false }) {
         >
           परिवार के सभी ज्येष्ठ व श्रेष्ठजनों के आशीर्वाद के साथ आप सभी स्नेहीजनों का हृदय से स्वागत है।
         </motion.p>
+
+        {/* Scroll Hint */}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.45 }}
+          style={{
+            marginTop: '4px',
+            fontSize: '0.92rem',
+            fontWeight: 700,
+            color: '#8c1125',
+            opacity: 0.85,
+            letterSpacing: '0.03em',
+          }}
+        >
+          ↓ नीचे स्क्रॉल करें ↓
+        </motion.div>
       </div>
     </PageShell>
   );

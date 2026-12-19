@@ -131,8 +131,8 @@ export default function App() {
               }}
               aria-hidden="true"
             />
-            <Page2Vandana direction={1} embedded />
             <Page3Family direction={1} embedded />
+            <Page2Vandana direction={1} embedded />
             <Page4Ceremony direction={1} onReplay={handleReplay} embedded />
           </motion.main>
         )}
