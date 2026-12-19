@@ -14,9 +14,9 @@ const CARD_ICONS = {
 /**
  * PAGE 4 – Ceremony Details & Final Invitation
  */
-export function Page4Ceremony({ direction, onReplay, bottomNav }) {
+export function Page4Ceremony({ direction, onReplay, bottomNav, embedded = false }) {
   return (
-    <PageShell theme="royal" direction={direction} bottomNav={bottomNav}>
+    <PageShell theme="royal" direction={direction} bottomNav={bottomNav} embedded={embedded}>
       <div
         style={{
           display: 'flex',

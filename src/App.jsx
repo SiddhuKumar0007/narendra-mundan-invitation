@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AmbientParticles, RoyalPreloader } from './components/AmbientEffects';
-import { BottomPageNav, NavigationControls } from './components/NavigationControls';
+import { NavigationControls } from './components/NavigationControls';
 import { Page1Envelope } from './pages/Page1Envelope';
 import { Page2Vandana } from './pages/Page2Vandana';
 import { Page3Family } from './pages/Page3Family';
@@ -10,8 +10,7 @@ import { traditionalAudio } from './utils/traditionalAudio';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [direction, setDirection] = useState(1);
+  const [isOpened, setIsOpened] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [userExplicitlyMuted, setUserExplicitlyMuted] = useState(false);
 
@@ -61,17 +60,6 @@ export default function App() {
     };
   }, [userExplicitlyMuted]);
 
-  const navigateTo = useCallback(
-    (targetPage) => {
-      const clamped = Math.max(1, Math.min(4, targetPage));
-      if (clamped === currentPage) return;
-      setDirection(clamped > currentPage ? 1 : -1);
-      setCurrentPage(clamped);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    [currentPage]
-  );
-
   const handleOpenInvitation = useCallback(async () => {
     if (!userExplicitlyMuted) {
       const started = await traditionalAudio.start();
@@ -79,8 +67,9 @@ export default function App() {
         setIsAudioPlaying(true);
       }
     }
-    navigateTo(2);
-  }, [navigateTo, userExplicitlyMuted]);
+    setIsOpened(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [userExplicitlyMuted]);
 
   const handleToggleAudio = useCallback(async () => {
     const playing = await traditionalAudio.toggle();
@@ -89,96 +78,63 @@ export default function App() {
   }, []);
 
   const handleReplay = useCallback(() => {
-    setDirection(-1);
-    setCurrentPage(1);
+    setIsOpened(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
-
-  // Keyboard navigation after invitation is opened
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (isLoading || currentPage === 1) return;
-      if (e.key === 'ArrowRight' && currentPage < 4) {
-        navigateTo(currentPage + 1);
-      } else if (e.key === 'ArrowLeft' && currentPage > 1) {
-        navigateTo(currentPage - 1);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [currentPage, isLoading, navigateTo]);
 
   return (
     <div style={{ position: 'relative', minHeight: '100dvh', width: '100%' }}>
       <AnimatePresence>{isLoading && <RoyalPreloader />}</AnimatePresence>
 
-      <AmbientParticles intensity={currentPage === 1 ? 'normal' : 'subtle'} />
+      <AmbientParticles intensity={!isOpened ? 'normal' : 'subtle'} />
 
       <NavigationControls
-        currentPage={currentPage}
-        totalPages={4}
+        isOpened={isOpened}
         isAudioPlaying={isAudioPlaying}
         onToggleAudio={handleToggleAudio}
-        onGoToPage={navigateTo}
       />
 
-      <AnimatePresence mode="wait" custom={direction}>
-        {currentPage === 1 && (
+      <AnimatePresence mode="wait">
+        {!isOpened ? (
           <Page1Envelope
             key="page-1"
             onOpenInvitation={handleOpenInvitation}
           />
-        )}
-
-        {currentPage === 2 && (
-          <Page2Vandana
-            key="page-2"
-            direction={direction}
-            onNext={() => navigateTo(3)}
-            bottomNav={
-              <BottomPageNav
-                currentPage={currentPage}
-                totalPages={4}
-                onPrev={() => navigateTo(currentPage - 1)}
-                onNext={() => navigateTo(currentPage + 1)}
-                onGoToPage={navigateTo}
-              />
-            }
-          />
-        )}
-
-        {currentPage === 3 && (
-          <Page3Family
-            key="page-3"
-            direction={direction}
-            onNext={() => navigateTo(4)}
-            bottomNav={
-              <BottomPageNav
-                currentPage={currentPage}
-                totalPages={4}
-                onPrev={() => navigateTo(currentPage - 1)}
-                onNext={() => navigateTo(currentPage + 1)}
-                onGoToPage={navigateTo}
-              />
-            }
-          />
-        )}
-
-        {currentPage === 4 && (
-          <Page4Ceremony
-            key="page-4"
-            direction={direction}
-            onReplay={handleReplay}
-            bottomNav={
-              <BottomPageNav
-                currentPage={currentPage}
-                totalPages={4}
-                onPrev={() => navigateTo(currentPage - 1)}
-                onNext={() => navigateTo(currentPage + 1)}
-                onGoToPage={navigateTo}
-              />
-            }
-          />
+        ) : (
+          <motion.main
+            key="scrollable-invitation"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              minHeight: '100dvh',
+              width: '100%',
+              position: 'relative',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 'clamp(22px, 4vw, 34px)',
+              padding: '64px clamp(10px, 3vw, 24px) 38px',
+              background:
+                'radial-gradient(circle at 50% 0%, rgba(255, 200, 90, 0.2), transparent 55%), radial-gradient(circle at 50% 100%, rgba(255, 190, 80, 0.16), transparent 55%), linear-gradient(155deg, #6b0d20 0%, #4b0714 50%, #32030c 100%)',
+            }}
+          >
+            <div
+              className="royal-damask-bg"
+              style={{
+                position: 'fixed',
+                inset: 0,
+                opacity: 0.3,
+                pointerEvents: 'none',
+                zIndex: 0,
+              }}
+              aria-hidden="true"
+            />
+            <Page2Vandana direction={1} embedded />
+            <Page3Family direction={1} embedded />
+            <Page4Ceremony direction={1} onReplay={handleReplay} embedded />
+          </motion.main>
         )}
       </AnimatePresence>
     </div>

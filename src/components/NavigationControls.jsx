@@ -6,14 +6,10 @@ import { INVITATION_DATA } from '../data/invitationData';
  * Top bar: progress bar, step counter (1/4 .. 4/4), dot stepper, and audio toggle.
  */
 export function NavigationControls({
-  currentPage,
-  totalPages = 4,
+  isOpened = false,
   isAudioPlaying,
   onToggleAudio,
-  onGoToPage,
 }) {
-  const progressPct = (currentPage / totalPages) * 100;
-
   return (
     <>
       {/* Top golden progress bar */}
@@ -32,7 +28,7 @@ export function NavigationControls({
         <div
           style={{
             height: '100%',
-            width: `${progressPct}%`,
+            width: isOpened ? '100%' : '25%',
             background: 'linear-gradient(90deg, #c9922e, #ffe7a3, #f39c12)',
             boxShadow: '0 0 10px rgba(255, 224, 130, 0.75)',
             transition: 'width 0.45s cubic-bezier(0.22, 1, 0.36, 1)',
@@ -40,7 +36,7 @@ export function NavigationControls({
         />
       </div>
 
-      {/* Top floating HUD: Page indicator + Audio Control */}
+      {/* Top floating HUD: Audio Control */}
       <header
         style={{
           position: 'fixed',
@@ -50,69 +46,11 @@ export function NavigationControls({
           zIndex: 45,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'flex-end',
           padding: '0 clamp(12px, 3vw, 24px)',
           pointerEvents: 'none',
         }}
       >
-        {/* Page Indicator Pill + Clickable Stepper */}
-        <div
-          style={{
-            pointerEvents: 'auto',
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '10px',
-            padding: '6px 13px',
-            borderRadius: '9999px',
-            background: 'rgba(48, 4, 14, 0.82)',
-            border: '1px solid rgba(230, 184, 92, 0.55)',
-            backdropFilter: 'blur(8px)',
-            boxShadow: '0 4px 16px rgba(0, 0, 0, 0.35)',
-          }}
-        >
-          <span
-            className="font-accent-en"
-            style={{
-              fontSize: '0.92rem',
-              fontWeight: 700,
-              color: '#ffe49c',
-              letterSpacing: '0.08em',
-            }}
-            aria-label={`पृष्ठ ${currentPage} का ${totalPages}`}
-          >
-            {currentPage}/{totalPages}
-          </span>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            {[1, 2, 3, 4].map((step) => {
-              const isActive = step === currentPage;
-              const canJump = currentPage > 1 || step === 1;
-              return (
-                <button
-                  key={step}
-                  type="button"
-                  disabled={!canJump}
-                  onClick={() => canJump && onGoToPage(step)}
-                  aria-label={`पृष्ठ ${step}`}
-                  style={{
-                    width: isActive ? '18px' : '7px',
-                    height: '7px',
-                    borderRadius: '9999px',
-                    border: 'none',
-                    cursor: canJump ? 'pointer' : 'default',
-                    background: isActive
-                      ? '#ffe49c'
-                      : step < currentPage
-                      ? 'rgba(230, 184, 92, 0.72)'
-                      : 'rgba(255, 255, 255, 0.25)',
-                    transition: 'all 0.3s ease',
-                    padding: 0,
-                  }}
-                />
-              );
-            })}
-          </div>
-        </div>
 
         {/* Music Mute/Unmute Toggle */}
         <button

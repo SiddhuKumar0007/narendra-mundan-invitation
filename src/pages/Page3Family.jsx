@@ -8,7 +8,7 @@ import { PageShell } from '../components/PageShell';
  * PAGE 3 – Family Details (Dada-Dadi & Nana-Nani)
  * Two royal information cards side by side on desktop, stacked vertically on mobile.
  */
-export function Page3Family({ direction, onNext, bottomNav }) {
+export function Page3Family({ direction, bottomNav, embedded = false }) {
   const familyCards = [
     {
       id: 'paternal',
@@ -27,7 +27,7 @@ export function Page3Family({ direction, onNext, bottomNav }) {
   ];
 
   return (
-    <PageShell theme="ivory" direction={direction} bottomNav={bottomNav}>
+    <PageShell theme="ivory" direction={direction} bottomNav={bottomNav} embedded={embedded}>
       <div style={{ marginTop: '-16px', marginBottom: '10px' }}>
         <MarigoldToran />
       </div>
@@ -183,36 +183,6 @@ export function Page3Family({ direction, onNext, bottomNav }) {
         >
           परिवार के सभी ज्येष्ठ व श्रेष्ठजनों के आशीर्वाद के साथ आप सभी स्नेहीजनों का हृदय से स्वागत है।
         </motion.p>
-
-        {/* Bottom CTA Button */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.48, duration: 0.45 }}
-          style={{ marginTop: '4px' }}
-        >
-          <button
-            type="button"
-            onClick={onNext}
-            className="royal-cta-btn"
-            style={{
-              minHeight: '48px',
-              padding: '11px 30px',
-              borderRadius: '9999px',
-              border: '1.8px solid #e6b85c',
-              background:
-                'linear-gradient(135deg, #8b0e24 0%, #660818 60%, #8b0e24 100%)',
-              color: '#ffe8a8',
-              fontFamily: "'Noto Serif Devanagari', serif",
-              fontSize: 'clamp(0.98rem, 3.1vw, 1.1rem)',
-              fontWeight: 700,
-              cursor: 'pointer',
-              boxShadow: '0 8px 22px rgba(102, 8, 24, 0.3)',
-            }}
-          >
-            {INVITATION_DATA.buttons.nextToProgram}
-          </button>
-        </motion.div>
       </div>
     </PageShell>
   );

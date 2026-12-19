@@ -11,6 +11,7 @@ export function PageShell({
   theme = 'ivory',
   direction = 1,
   bottomNav = null,
+  embedded = false,
 }) {
   const isRoyal = theme === 'royal';
 
@@ -41,30 +42,34 @@ export function PageShell({
   };
 
   return (
-    <motion.main
+    <motion.section
       custom={direction}
       variants={pageVariants}
       initial="initial"
-      animate="animate"
+      whileInView="animate"
+      viewport={{ once: true, amount: 0.08 }}
       exit="exit"
       style={{
-        minHeight: '100dvh',
+        minHeight: embedded ? 'auto' : '100dvh',
         width: '100%',
         position: 'relative',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '62px clamp(10px, 3vw, 24px) 26px',
-        background:
-          'radial-gradient(circle at 50% 0%, rgba(255, 200, 90, 0.2), transparent 55%), radial-gradient(circle at 50% 100%, rgba(255, 190, 80, 0.16), transparent 55%), linear-gradient(155deg, #6b0d20 0%, #4b0714 50%, #32030c 100%)',
+        padding: embedded ? 0 : '62px clamp(10px, 3vw, 24px) 26px',
+        background: embedded
+          ? 'transparent'
+          : 'radial-gradient(circle at 50% 0%, rgba(255, 200, 90, 0.2), transparent 55%), radial-gradient(circle at 50% 100%, rgba(255, 190, 80, 0.16), transparent 55%), linear-gradient(155deg, #6b0d20 0%, #4b0714 50%, #32030c 100%)',
       }}
     >
-      <div
-        className="royal-damask-bg"
-        style={{ position: 'absolute', inset: 0, opacity: 0.32, pointerEvents: 'none' }}
-        aria-hidden="true"
-      />
+      {!embedded && (
+        <div
+          className="royal-damask-bg"
+          style={{ position: 'absolute', inset: 0, opacity: 0.32, pointerEvents: 'none' }}
+          aria-hidden="true"
+        />
+      )}
 
       {/* Outer Gold Frame */}
       <div
@@ -130,6 +135,6 @@ export function PageShell({
       </div>
 
       {bottomNav}
-    </motion.main>
+    </motion.section>
   );
 }

@@ -25,9 +25,9 @@ const staggerItem = {
 /**
  * PAGE 2 – Ganesh Vandana & Family Invitation
  */
-export function Page2Vandana({ direction, onNext, bottomNav }) {
+export function Page2Vandana({ direction, bottomNav, embedded = false }) {
   return (
-    <PageShell theme="ivory" direction={direction} bottomNav={bottomNav}>
+    <PageShell theme="ivory" direction={direction} bottomNav={bottomNav} embedded={embedded}>
       {/* Top Toran Decoration */}
       <div style={{ marginTop: '-16px', marginBottom: '8px' }}>
         <MarigoldToran />
@@ -312,35 +312,22 @@ export function Page2Vandana({ direction, onNext, bottomNav }) {
           </p>
         </motion.div>
 
-        {/* Bottom Next Button */}
+        {/* Scroll Hint */}
         <motion.div
           custom={4}
           variants={staggerItem}
           initial="hidden"
           animate="visible"
-          style={{ marginTop: '8px' }}
+          style={{
+            marginTop: '6px',
+            fontSize: '0.92rem',
+            fontWeight: 700,
+            color: '#8c1125',
+            opacity: 0.85,
+            letterSpacing: '0.03em',
+          }}
         >
-          <button
-            type="button"
-            onClick={onNext}
-            className="royal-cta-btn"
-            style={{
-              minHeight: '48px',
-              padding: '11px 30px',
-              borderRadius: '9999px',
-              border: '1.8px solid #e6b85c',
-              background:
-                'linear-gradient(135deg, #8b0e24 0%, #660818 60%, #8b0e24 100%)',
-              color: '#ffe8a8',
-              fontFamily: "'Noto Serif Devanagari', serif",
-              fontSize: 'clamp(0.98rem, 3.1vw, 1.1rem)',
-              fontWeight: 700,
-              cursor: 'pointer',
-              boxShadow: '0 8px 22px rgba(102, 8, 24, 0.3)',
-            }}
-          >
-            {INVITATION_DATA.buttons.nextToFamily}
-          </button>
+          ↓ नीचे स्क्रॉल करें ↓
         </motion.div>
       </div>
     </PageShell>
